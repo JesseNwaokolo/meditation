@@ -6,7 +6,7 @@ import { KeyboardAvoid } from "@/components/KeyboardAvoid";
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import { useRouter } from "expo-router";
 import React from "react";
-import { ImageBackground, Pressable, ScrollView, View } from "react-native";
+import { ImageBackground, Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const SignIn = () => {
@@ -91,7 +91,7 @@ const SignIn = () => {
       </KeyboardAvoid>
 
       {/* already have an account */}
-      <Pressable
+      <Pressable 
         style={{
           flexDirection: "row",
           justifyContent: "center",

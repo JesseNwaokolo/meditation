@@ -1,23 +1,20 @@
-import { KeyboardAvoidingView, Platform, ScrollView } from "react-native";
+import { KeyboardAwareScrollView } from "react-native-keyboard-aware-scroll-view";
 
 interface KeyboardAvoidProps {
   children: React.ReactNode;
 }
 
-export const KeyboardAvoid = ({ children,  }: KeyboardAvoidProps) => {
+export const KeyboardAvoid = ({ children }: KeyboardAvoidProps) => {
   return (
-    <KeyboardAvoidingView
+    <KeyboardAwareScrollView
       style={{ flex: 1 }}
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
-      keyboardVerticalOffset={0}
+      contentContainerStyle={{ flexGrow: 1 }}
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+      // extraScrollHeight={20}
+      enableOnAndroid
     >
-      <ScrollView
-        contentContainerStyle={{ flex: 1, paddingBottom: 40 }}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        {children}
-      </ScrollView>
-    </KeyboardAvoidingView>
+      {children}
+    </KeyboardAwareScrollView>
   );
 };
