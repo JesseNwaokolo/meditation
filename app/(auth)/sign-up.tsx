@@ -1,24 +1,67 @@
 import AppButton from "@/components/buttons/AppButton";
-import { BackButton, FacebookIcon, GoogleIcon } from "@/components/icons";
+import {
+  BackButton,
+  CheckIcon,
+  FacebookIcon,
+  GoogleIcon,
+} from "@/components/icons";
 import TextInputField from "@/components/input/TextInputField";
 import { KeyboardAvoid } from "@/components/KeyboardAvoid";
 
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import { Checkbox } from "expo-checkbox";
 import { useRouter } from "expo-router";
-import { useState } from "react";
-import { ImageBackground, Pressable, View } from "react-native";
+import { useRef, useState } from "react";
+import { ImageBackground, Pressable, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { z } from "zod";
+import { Controller, useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { useAuthStore } from "@/store/useAuthStore";
+
+const schema = z.object({
+  name: z.string("Enter your name").min(5, "Minimum of 5 characters"),
+  email: z.email("Enter a valid email address").min(1, "Email is required"),
+  password: z
+    .string()
+    .min(8, "Password must be at least 8 characters")
+    .regex(/[A-Z]/, "Must contain an uppercase letter")
+    .regex(/[0-9]/, "Must contain a number")
+    .regex(/[^a-zA-Z0-9]/, "Must contain a special character"),
+});
+
+type FormData = z.infer<typeof schema>;
 
 const SignUp = () => {
   const [checked, setChecked] = useState(false);
   const { top, bottom } = useSafeAreaInsets();
+  const setUser = useAuthStore((state) => state.setUser);
   const router = useRouter();
+   const emailRef = useRef<TextInput>(null);
+   const nameRef = useRef<TextInput>(null);
+    const passwordRef = useRef<TextInput>(null);
 
-  const handleGetStarted = () => {
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<FormData>({
+    defaultValues: {
+      email: "",
+      name: "",
+      password: "",
+    },
+    resolver: zodResolver(schema),
+    mode: "onChange",
+  });
+
+  const onSubmit = (data: FormData) => {
+    console.log(data);
+    setUser(data.name);
     router.dismissAll();
     router.replace("/(auth)/welcome");
   };
+
   return (
     <View
       style={{ flex: 1, paddingBottom: bottom + 10, backgroundColor: "#fff" }}
@@ -73,17 +116,111 @@ const SignUp = () => {
           OR LOG IN WITH EMAIL
         </StyledTextHel>
 
-        <View style={{ paddingHorizontal: 20, marginBottom: 20 }}>
-          <TextInputField placeholder="Name" />
-        </View>
+        <Controller
+          control={control}
+          name="name"
+          render={({ field: { onChange, onBlur, value } }) => (
+            <View style={{ paddingHorizontal: 20, marginBottom: 20 }}>
+              <TextInputField
+                placeholder="Name"
+                onChangeText={onChange}
+                onBlur={onBlur}
+                value={value}
+                autoCapitalize="words"
+                inputMode="email"
+                icon={!!value && !errors.name && <CheckIcon />}
+                ref={nameRef}
+                onSubmitEditing={()=>emailRef.current?.focus()}
+                submitBehavior="submit"
+                returnKeyType="next"
+              />
+            </View>
+          )}
+        />
 
-        <View style={{ paddingHorizontal: 20, marginBottom: 20 }}>
-          <TextInputField placeholder="Email address" />
-        </View>
+        {errors.name && (
+          <StyledTextHel
+            style={{
+              color: "red",
+              fontSize: 12,
+              fontFamily: "HelVeticaNeue-Medium",
+              paddingHorizontal: 20,
+              marginBottom: 10,
+              marginTop: -10,
+            }}
+          >
+            {errors.name.message}
+          </StyledTextHel>
+        )}
 
-        <View style={{ paddingHorizontal: 20, marginBottom: 25 }}>
-          <TextInputField placeholder="Password" />
-        </View>
+        <Controller
+          control={control}
+          name="email"
+          render={({ field: { onChange, onBlur, value } }) => (
+            <View style={{ paddingHorizontal: 20, marginBottom: 20 }}>
+              <TextInputField
+                placeholder="Email address"
+                onChangeText={onChange}
+                onBlur={onBlur}
+                value={value}
+                autoCapitalize="none"
+                inputMode="email"
+                icon={!!value && !errors.email && <CheckIcon />}
+                ref={emailRef}
+                onSubmitEditing={()=>passwordRef.current?.focus()}
+                submitBehavior="submit"
+                returnKeyType="next"
+              />
+            </View>
+          )}
+        />
+
+        {errors.email && (
+          <StyledTextHel
+            style={{
+              color: "red",
+              fontSize: 12,
+              fontFamily: "HelVeticaNeue-Medium",
+              paddingHorizontal: 20,
+              marginBottom: 10,
+              marginTop: -10,
+            }}
+          >
+            {errors.email.message}
+          </StyledTextHel>
+        )}
+
+        <Controller
+          control={control}
+          name="password"
+          render={({ field: { onChange, onBlur, value } }) => (
+            <View style={{ paddingHorizontal: 20, marginBottom: 30 }}>
+              <TextInputField
+                placeholder="Password"
+                onChangeText={onChange}
+                onBlur={onBlur}
+                value={value}
+                variant="password"
+                ref={passwordRef}
+                submitBehavior="blurAndSubmit"
+              />
+            </View>
+          )}
+        />
+        {errors.password && (
+          <StyledTextHel
+            style={{
+              color: "red",
+              fontSize: 12,
+              fontFamily: "HelVeticaNeue-Medium",
+              paddingHorizontal: 20,
+              marginBottom: 10,
+              marginTop: -10,
+            }}
+          >
+            {errors.password.message}
+          </StyledTextHel>
+        )}
 
         <View
           style={{
@@ -122,7 +259,7 @@ const SignUp = () => {
         </View>
 
         <View style={{ paddingHorizontal: 20, marginBottom: 20 }}>
-          <AppButton title="GET STARTED" onPress={handleGetStarted} />
+          <AppButton title="GET STARTED" onPress={handleSubmit(onSubmit)} />
         </View>
       </KeyboardAvoid>
     </View>

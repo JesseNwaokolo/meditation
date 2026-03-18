@@ -2,6 +2,7 @@ import AppButton from "@/components/buttons/AppButton";
 import { WhiteWaterDrop } from "@/components/icons";
 import StyledTextAirbnb from "@/components/texts/StyledTextAirbnb";
 import StyledTextHel from "@/components/texts/StyledTextHel";
+import { useAuthStore } from "@/store/useAuthStore";
 import { useRouter } from "expo-router";
 import { StatusBar } from "expo-status-bar";
 import { Dimensions, ImageBackground, View } from "react-native";
@@ -10,6 +11,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 const { height: deviceHeight, width: deviceWidth } = Dimensions.get("window");
 const Welcome = () => {
   const { top, bottom } = useSafeAreaInsets();
+  const user = useAuthStore((state) => state.user);
   const router = useRouter();
   return (
     <View
@@ -59,7 +61,7 @@ const Welcome = () => {
             fontSize: 30,
           }}
         >
-          Hi Afsar, Welcome
+          Hi {user}, Welcome
         </StyledTextHel>
         <StyledTextHel
           style={{

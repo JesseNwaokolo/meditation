@@ -12,7 +12,7 @@ export default function Index() {
   const { top } = useSafeAreaInsets();
   const router = useRouter()
 
-  return (<Redirect href="/(auth)/topic" />)
+  // return (<Redirect href="/(auth)/sign-in" />)
 
   return (
     <View style={{ backgroundColor: "white", flex: 1 }}>
@@ -70,7 +70,7 @@ export default function Index() {
 
       {/* button */}
       <View style={{ paddingHorizontal: 20, marginBottom: 20 }}>
-        <AppButton title="SIGN UP" />
+        <AppButton title="SIGN UP"   onPress={()=>router.push("/(auth)/sign-up")} />
       </View>
 
       {/* already have an account */}
