@@ -1,4 +1,4 @@
-type Topic = {
+export type Topic = {
   id: string;
   text: string;
   textColor: string;
@@ -20,14 +20,14 @@ export const TopicData: Topic[] = [
 
     textColor: "#efefef",
     backgroundColor: "#FA6E5A",
-    image: require("@/assets/images/improve-performance.png"),
+    image: require("@/assets/images/improved.png"),
   },
   {
     id: "3",
     text: "Increase Happiness",
     textColor: "#3F414E",
     backgroundColor: "#FEB18F",
-    image: require("@/assets/images/increase-happiness.png"),
+    image: require("@/assets/images/increased-happiness.png"),
   },
 
   {
@@ -35,7 +35,7 @@ export const TopicData: Topic[] = [
     text: "Reduce Anxiety",
     textColor: "#3F414E",
     backgroundColor: "#FFCF86",
-    image: require("@/assets/images/reduce-anxiety.png"),
+    image: require("@/assets/images/reduced-anxiety.png"),
   },
 
   {

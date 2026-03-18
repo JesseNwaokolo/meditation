@@ -12,7 +12,7 @@ export default function Index() {
   const { top } = useSafeAreaInsets();
   const router = useRouter()
 
-  // return (<Redirect href="/(auth)/sign-in" />)
+  // return (<Redirect href="/(auth)/topic" />)
 
   return (
     <View style={{ backgroundColor: "white", flex: 1 }}>

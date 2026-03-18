@@ -1,174 +1,114 @@
-// components/TopicGrid.tsx
-import React from "react";
+import { type Topic, TopicData } from "@/constants/topic-data";
+import { useState } from "react";
 import {
+  ImageBackground,
   ScrollView,
-  View,
-  Text,
-  TouchableOpacity,
-  Image,
   StyleSheet,
-  Dimensions,
+  TouchableOpacity,
+  View,
 } from "react-native";
+import StyledTextHel from "../texts/StyledTextHel";
+import { useSelectedStore } from "@/store/useSelctedStore";
 
-const { width } = Dimensions.get("window");
-const COLUMN_GAP = 12;
-const PADDING = 16;
-const CARD_WIDTH = (width - PADDING * 2 - COLUMN_GAP) / 2;
-
-// Heights alternate: left col starts tall, right col starts short
-const TALL = 180;
-const SHORT = 140;
-
-type Topic = {
-  id: string;
-  label: string;
-  color: string;
-  image: any; // require('./assets/...')
-};
-
-const topics: Topic[] = [
-  {
-    id: "1",
-    label: "Reduce Stress",
-    color: "#7B8CDE",
-    image: require("@/assets/images/welcome-image.png"),
-  },
-  {
-    id: "2",
-    label: "Improve Performance",
-    color: "#E8735A",
-    image: require("@/assets/images/welcome-image.png"),
-  },
-  {
-    id: "3",
-    label: "Increase Happiness",
-    color: "#E8A87C",
-    image: require("@/assets/images/welcome-image.png"),
-  },
-  {
-    id: "4",
-    label: "Reduce Anxiety",
-    color: "#F5C842",
-    image: require("@/assets/images/welcome-image.png"),
-  },
-  {
-    id: "5",
-    label: "Personal Growth",
-    color: "#5BAD8F",
-    image: require("@/assets/images/welcome-image.png"),
-  },
-  {
-    id: "6",
-    label: "Better Sleep",
-    color: "#2C3E6B",
-    image: require("@/assets/images/welcome-image.png"),
-  },
-];
-
-// Split into two columns
-const leftCol = topics.filter((_, i) => i % 2 === 0); // indices 0,2,4
-const rightCol = topics.filter((_, i) => i % 2 !== 0); // indices 1,3,5
-
-function TopicCard({ topic, height }: { topic: Topic; height: number }) {
-  return (
-    <TouchableOpacity
-      activeOpacity={0.85}
-      style={[styles.card, { backgroundColor: topic.color, height }]}
-    >
-      <Image
-        source={topic.image}
-        style={styles.cardImage}
-        resizeMode="contain"
-      />
-      <Text style={styles.cardLabel}>{topic.label}</Text>
-    </TouchableOpacity>
-  );
+// Split items into left and right columns
+function splitIntoColumns(data: Topic[]) {
+  const left: Topic[] = [];
+  const right: Topic[] = [];
+  data.forEach((item, index) => {
+    if (index % 2 === 0) left.push(item);
+    else right.push(item);
+  });
+  return { left, right };
 }
 
-export default function TopicGrid() {
+const TopicCard = ({ item, height }: { item: Topic; height: number }) => {
+  const [selected, setSelected] = useState(false);
+  const setSelectedItem = useSelectedStore((state) => state.setSelectedItem);
+
+  const handleSelected = (id: string) => {
+    setSelected((prev) => !prev);
+    setSelectedItem(id);
+  };
+
+  return (
+    <TouchableOpacity
+      style={[
+        styles.card,
+        { backgroundColor: item.backgroundColor },
+        selected && styles.selectedCard,
+      ]}
+      onPress={() => handleSelected(item.id)}
+    >
+      <ImageBackground
+        source={item.image}
+        // style={{ width: "100%", height: item.imageHeight ?? 100 }}
+        style={{
+          width: "100%",
+          height: height,
+          paddingLeft: 16,
+          paddingRight: 30,
+          paddingBottom: 16,
+          alignItems: "flex-end",
+          flexDirection: "row",
+        }}
+        resizeMode="contain"
+      >
+        <StyledTextHel
+          style={[styles.cardLabel, { color: item.textColor, lineHeight: 24 }]}
+        >
+          {item.text}
+        </StyledTextHel>
+      </ImageBackground>
+    </TouchableOpacity>
+  );
+};
+
+const TopicGrid = () => {
+  const { left, right } = splitIntoColumns(TopicData);
   return (
     <ScrollView
       contentContainerStyle={styles.container}
       showsVerticalScrollIndicator={false}
     >
-      <Text style={styles.heading}>
-        What Brings you{"\n"}
-        <Text style={styles.headingLight}>to Silent Moon?</Text>
-      </Text>
-      <Text style={styles.subheading}>choose a topic to focus on:</Text>
-
       <View style={styles.grid}>
-        {/* Left column — starts TALL */}
+        {/* Left Column */}
         <View style={styles.column}>
-          {leftCol.map((topic, i) => (
+          {left.map((item, index) => (
             <TopicCard
-              key={topic.id}
-              topic={topic}
-              height={i % 2 === 0 ? TALL : SHORT}
+              key={item.id}
+              item={item}
+              height={index % 2 === 0 ? 210 : 167}
             />
           ))}
         </View>
 
-        {/* Right column — starts SHORT (offset) */}
+        {/* Right Column */}
         <View style={styles.column}>
-          {rightCol.map((topic, i) => (
+          {right.map((item, index) => (
             <TopicCard
-              key={topic.id}
-              topic={topic}
-              height={i % 2 === 0 ? SHORT : TALL}
+              key={item.id}
+              item={item}
+              height={index % 2 === 0 ? 167 : 210}
             />
           ))}
         </View>
       </View>
     </ScrollView>
   );
-}
+};
+
+export default TopicGrid;
 
 const styles = StyleSheet.create({
-  container: {
-    padding: PADDING,
-    paddingBottom: 32,
-  },
-  heading: {
-    fontSize: 26,
-    fontWeight: "700",
-    color: "#1a1a2e",
-    marginBottom: 4,
-  },
-  headingLight: {
-    fontWeight: "400",
-  },
-  subheading: {
-    fontSize: 14,
-    color: "#8888aa",
-    marginBottom: 20,
-  },
-  grid: {
-    flexDirection: "row",
-    gap: COLUMN_GAP,
-  },
-  column: {
-    flex: 1,
-    gap: COLUMN_GAP,
-  },
+  container: { flexGrow: 1 },
+  grid: { flexDirection: "row", columnGap: 24 },
+  column: { flex: 1, gap: 21 },
   card: {
-    borderRadius: 16,
-    overflow: "hidden",
-    justifyContent: "flex-end",
-    padding: 12,
+    borderRadius: 17,
   },
-  cardImage: {
-    position: "absolute",
-    top: 10,
-    right: 8,
-    width: "80%",
-    height: "70%",
-    alignSelf: "center",
+  selectedCard: {
+    borderWidth: 3,
+    borderColor: "#2A6EF5",
   },
-  cardLabel: {
-    color: "#fff",
-    fontSize: 15,
-    fontWeight: "700",
-    lineHeight: 20,
-  },
+  cardLabel: { fontSize: 18 },
 });

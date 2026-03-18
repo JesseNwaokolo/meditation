@@ -1,14 +1,24 @@
-import { View, Text, ImageBackground, FlatList } from "react-native";
-import React from "react";
-import { SafeArea } from "@/components/SafeArea";
 import StyledTextHel from "@/components/texts/StyledTextHel";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 import TopicGrid from "@/components/topic/TopicGrid";
+import { useSelectedStore } from "@/store/useSelctedStore";
+import { useRouter } from "expo-router";
+import React from "react";
+import { ImageBackground, Pressable, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const Topic = () => {
-  const { top } = useSafeAreaInsets();
+  const { top, bottom } = useSafeAreaInsets();
+  const selectedItems = useSelectedStore((state) => state.selectedItems);
+  const router = useRouter();
   return (
-    <View style={{ flex: 1, paddingTop: 76 + top, backgroundColor: "white" }}>
+    <View
+      style={{
+        flex: 1,
+        paddingTop: 76 + top,
+        backgroundColor: "white",
+        paddingBottom: bottom,
+      }}
+    >
       <ImageBackground
         style={{ flex: 1, paddingHorizontal: 20 }}
         source={require("@/assets/images/topic-image.png")}
@@ -39,9 +49,26 @@ const Topic = () => {
           choose a topic to focuse on:
         </StyledTextHel>
 
-
+        {/* choose topic */}
         <TopicGrid />
       </ImageBackground>
+      <View style={{ position: "absolute", top: top + 20, right: 20 }}>
+        {selectedItems && selectedItems?.length > 0 ? (
+          <Pressable
+            style={{
+              backgroundColor: "#8E97FD",
+              paddingVertical: 8,
+              paddingHorizontal: 14,
+              borderRadius: 12,
+            }}
+            onPress={() => router.replace("/(auth)/reminders")}
+          >
+            <StyledTextHel style={{ color: "white" }}>Next</StyledTextHel>
+          </Pressable>
+        ) : (
+          ""
+        )}
+      </View>
     </View>
   );
 };
