@@ -4,15 +4,13 @@ import StyledTextAirbnb from "@/components/texts/StyledTextAirbnb";
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import { Redirect, useRouter } from "expo-router";
 import { Dimensions, ImageBackground, Pressable, View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const { width } = Dimensions.get("window");
 
 export default function Index() {
-  const { top } = useSafeAreaInsets();
-  const router = useRouter()
+  const router = useRouter();
 
-  // return (<Redirect href="/(auth)/topic" />)
+  return (<Redirect href="/(tabs)/home" />)
 
   return (
     <View style={{ backgroundColor: "white", flex: 1 }}>
@@ -21,7 +19,7 @@ export default function Index() {
         style={{
           height: 504,
           width: width,
-          paddingTop: top + 50,
+          paddingTop: 50,
           marginBottom: 20,
         }}
         resizeMode="cover"
@@ -70,7 +68,10 @@ export default function Index() {
 
       {/* button */}
       <View style={{ paddingHorizontal: 20, marginBottom: 20 }}>
-        <AppButton title="SIGN UP"   onPress={()=>router.push("/(auth)/sign-up")} />
+        <AppButton
+          title="SIGN UP"
+          onPress={() => router.push("/(auth)/sign-up")}
+        />
       </View>
 
       {/* already have an account */}
@@ -81,12 +82,12 @@ export default function Index() {
           alignItems: "center",
           gap: 4,
         }}
-        onPress={()=>router.push("/(auth)/sign-in")}
+        onPress={() => router.push("/(auth)/sign-in")}
       >
         <StyledTextHel
           style={{ fontFamily: "HelveticaNeue-Medium", color: "#A1A4B2" }}
         >
-          Already have an account?
+          ALREADY HAVE AN ACCOUNT?
         </StyledTextHel>
         <StyledTextHel
           style={{ color: "#8E97FD", fontFamily: "HelveticaNeue-Medium" }}

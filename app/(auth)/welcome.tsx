@@ -61,7 +61,7 @@ const Welcome = () => {
             fontSize: 30,
           }}
         >
-          Hi {user}, Welcome
+          Hi {user?.slice(0,1).toUpperCase()}{user?.slice(1)}, Welcome
         </StyledTextHel>
         <StyledTextHel
           style={{

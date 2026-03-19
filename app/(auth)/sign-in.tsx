@@ -8,23 +8,16 @@ import {
 import TextInputField from "@/components/input/TextInputField";
 import { KeyboardAvoid } from "@/components/KeyboardAvoid";
 import StyledTextHel from "@/components/texts/StyledTextHel";
+import { signInFormData, signInSchema } from "@/schemas/auth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "expo-router";
-import React, { useRef } from "react";
+import { useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { ImageBackground, Pressable, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { z } from "zod";
-
-const schema = z.object({
-  email: z.email("Enter a valid email address").min(1, "Email is required"),
-  password: z.string().min(8, "Password must be at least 8 characters"),
-});
-
-type FormData = z.infer<typeof schema>;
 
 const SignIn = () => {
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
   const router = useRouter();
   const emailRef = useRef<TextInput>(null);
   const passwordRef = useRef<TextInput>(null);
@@ -33,19 +26,18 @@ const SignIn = () => {
     control,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormData>({
+  } = useForm<signInFormData>({
     defaultValues: {
       email: "",
       password: "",
     },
-    resolver: zodResolver(schema),
+    resolver: zodResolver(signInSchema),
     mode: "onChange",
   });
 
-  const onSubmit = (data: FormData) => {
+  const onSubmit = (data: signInFormData) => {
     console.log(data);
-    router.dismissAll();
-    router.replace("/(auth)/welcome");
+    router.replace("/(tabs)/home");
   };
 
   return (
@@ -56,14 +48,14 @@ const SignIn = () => {
         <ImageBackground
           source={require("@/assets/images/sign-up-image.png")}
           style={{
-            paddingTop: top + 50,
+            paddingTop: 50,
             paddingHorizontal: 20,
-            marginBottom: 40,
+            paddingBottom: 40,
           }}
           resizeMode="cover"
         >
           <Pressable
-            style={{ marginBottom: 47 }}
+            style={{ marginBottom: 29 }}
             onPress={() => {
               router.back();
             }}
@@ -116,7 +108,7 @@ const SignIn = () => {
                 inputMode="email"
                 icon={!!value && !errors.email && <CheckIcon />}
                 ref={emailRef}
-                onSubmitEditing={()=>passwordRef.current?.focus()}
+                onSubmitEditing={() => passwordRef.current?.focus()}
                 submitBehavior="submit"
                 returnKeyType="next"
               />
@@ -132,7 +124,7 @@ const SignIn = () => {
               fontFamily: "HelVeticaNeue-Medium",
               paddingHorizontal: 20,
               marginBottom: 10,
-              marginTop: -10,
+              marginTop: -15,
             }}
           >
             {errors.email.message}
@@ -164,7 +156,7 @@ const SignIn = () => {
               fontFamily: "HelVeticaNeue-Medium",
               paddingHorizontal: 20,
               marginBottom: 10,
-              marginTop: -10,
+              marginTop: -25,
             }}
           >
             {errors.password.message}
@@ -201,7 +193,7 @@ const SignIn = () => {
         <StyledTextHel
           style={{ fontFamily: "HelveticaNeue-Medium", color: "#A1A4B2" }}
         >
-          Already have an account?
+          ALREADY HAVE AN ACCOUNT?
         </StyledTextHel>
         <StyledTextHel
           style={{ color: "#8E97FD", fontFamily: "HelveticaNeue-Medium" }}

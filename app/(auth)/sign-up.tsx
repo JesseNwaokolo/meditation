@@ -14,48 +14,36 @@ import { useRouter } from "expo-router";
 import { useRef, useState } from "react";
 import { ImageBackground, Pressable, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { z } from "zod";
+
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useAuthStore } from "@/store/useAuthStore";
-
-const schema = z.object({
-  name: z.string("Enter your name").min(5, "Minimum of 5 characters"),
-  email: z.email("Enter a valid email address").min(1, "Email is required"),
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters")
-    .regex(/[A-Z]/, "Must contain an uppercase letter")
-    .regex(/[0-9]/, "Must contain a number")
-    .regex(/[^a-zA-Z0-9]/, "Must contain a special character"),
-});
-
-type FormData = z.infer<typeof schema>;
+import { signUpFormData, signUpSchema } from "@/schemas/auth";
 
 const SignUp = () => {
   const [checked, setChecked] = useState(false);
-  const { top, bottom } = useSafeAreaInsets();
+  const { bottom } = useSafeAreaInsets();
   const setUser = useAuthStore((state) => state.setUser);
   const router = useRouter();
-   const emailRef = useRef<TextInput>(null);
-   const nameRef = useRef<TextInput>(null);
-    const passwordRef = useRef<TextInput>(null);
+  const emailRef = useRef<TextInput>(null);
+  const nameRef = useRef<TextInput>(null);
+  const passwordRef = useRef<TextInput>(null);
 
   const {
     control,
     handleSubmit,
     formState: { errors },
-  } = useForm<FormData>({
+  } = useForm<signUpFormData>({
     defaultValues: {
       email: "",
       name: "",
       password: "",
     },
-    resolver: zodResolver(schema),
+    resolver: zodResolver(signUpSchema),
     mode: "onChange",
   });
 
-  const onSubmit = (data: FormData) => {
+  const onSubmit = (data: signUpFormData) => {
     console.log(data);
     setUser(data.name);
     router.dismissAll();
@@ -70,14 +58,14 @@ const SignUp = () => {
         <ImageBackground
           source={require("@/assets/images/sign-up-image.png")}
           style={{
-            paddingTop: top + 50,
+            paddingTop: 50,
             paddingHorizontal: 20,
-            marginBottom: 40,
+            paddingBottom: 40,
           }}
           resizeMode="cover"
         >
           <Pressable
-            style={{ marginBottom: 47 }}
+            style={{ marginBottom: 29 }}
             onPress={() => {
               router.back();
             }}
@@ -130,7 +118,7 @@ const SignUp = () => {
                 inputMode="email"
                 icon={!!value && !errors.name && <CheckIcon />}
                 ref={nameRef}
-                onSubmitEditing={()=>emailRef.current?.focus()}
+                onSubmitEditing={() => emailRef.current?.focus()}
                 submitBehavior="submit"
                 returnKeyType="next"
               />
@@ -146,7 +134,7 @@ const SignUp = () => {
               fontFamily: "HelVeticaNeue-Medium",
               paddingHorizontal: 20,
               marginBottom: 10,
-              marginTop: -10,
+              marginTop: -15,
             }}
           >
             {errors.name.message}
@@ -167,7 +155,7 @@ const SignUp = () => {
                 inputMode="email"
                 icon={!!value && !errors.email && <CheckIcon />}
                 ref={emailRef}
-                onSubmitEditing={()=>passwordRef.current?.focus()}
+                onSubmitEditing={() => passwordRef.current?.focus()}
                 submitBehavior="submit"
                 returnKeyType="next"
               />
@@ -183,7 +171,7 @@ const SignUp = () => {
               fontFamily: "HelVeticaNeue-Medium",
               paddingHorizontal: 20,
               marginBottom: 10,
-              marginTop: -10,
+              marginTop: -15,
             }}
           >
             {errors.email.message}
@@ -215,7 +203,7 @@ const SignUp = () => {
               fontFamily: "HelVeticaNeue-Medium",
               paddingHorizontal: 20,
               marginBottom: 10,
-              marginTop: -10,
+              marginTop: -25,
             }}
           >
             {errors.password.message}
