@@ -10,6 +10,7 @@ import SleepIcon from "./sleep";
 import MeditateIcon from "./meditate";
 import MusicIcon from "./music";
 import ProfileIcon from "./profile";
+import PlayButton from "./play-button";
 
 export {
   WaterDropIcon,
@@ -23,5 +24,6 @@ export {
   SleepIcon,
   MeditateIcon,
   MusicIcon,
-  ProfileIcon
+  ProfileIcon,
+  PlayButton
 };
