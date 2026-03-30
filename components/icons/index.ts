@@ -11,6 +11,17 @@ import MeditateIcon from "./meditate";
 import MusicIcon from "./music";
 import ProfileIcon from "./profile";
 import PlayButton from "./play-button";
+import FavouriteIcon from "./favorite";
+import DownloadIcon from "./download";
+import HeartIcon from "./heart";
+import HeadphoneIcon from "./headphone";
+import Play2Icon from "./play2";
+import AllIcon from "./all";
+import AnxiousIcon from "./anxious";
+import Sleep2Icon from "./sleep2";
+import KidsIcon from "./kids";
+import Favourite2Icon from "./favourite2";
+import CancelIcon from "./cancel";
 
 export {
   WaterDropIcon,
@@ -25,5 +36,16 @@ export {
   MeditateIcon,
   MusicIcon,
   ProfileIcon,
-  PlayButton
+  PlayButton,
+  FavouriteIcon,
+  DownloadIcon,
+  HeartIcon,
+  HeadphoneIcon,
+  Play2Icon,
+  AllIcon,
+  AnxiousIcon,
+  KidsIcon,
+  Sleep2Icon,
+  Favourite2Icon,
+  CancelIcon
 };

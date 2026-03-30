@@ -1,6 +1,7 @@
 import { HomeCard } from "@/constants/home-card-data";
 import { View, ImageBackground, TouchableOpacity } from "react-native";
 import StyledTextHel from "../texts/StyledTextHel";
+import { useRouter } from "expo-router";
 
 interface Props extends HomeCard {
   link?: string;
@@ -17,6 +18,10 @@ const HomeCardItem = ({
   image,
   id,
 }: Props) => {
+
+
+  const router = useRouter()
+
   return (
     <View
       style={{
@@ -48,7 +53,7 @@ const HomeCardItem = ({
         <StyledTextHel style={{ fontSize: 11, color: durationColor }}>
           {duration}
         </StyledTextHel>
-        <CardButton startButtonType={startButtonType} />
+        <CardButton startButtonType={startButtonType} onPress={id === "1" ? (()=>router.push("/(screens)/course-details")) : (() => router.push("/(tabs)/home"))} />
       </View>
       <ImageBackground
         style={{
@@ -67,7 +72,7 @@ const HomeCardItem = ({
 
 export default HomeCardItem;
 
-const CardButton = ({ startButtonType }: { startButtonType: string }) => {
+const CardButton = ({ startButtonType, onPress }: { startButtonType: string, onPress? : () => void}) => {
   switch (startButtonType) {
     case "white-bg":
       return (
@@ -80,6 +85,7 @@ const CardButton = ({ startButtonType }: { startButtonType: string }) => {
             justifyContent: "center",
             alignItems: "center",
           }}
+          onPress={onPress}
         >
           <StyledTextHel
             style={{

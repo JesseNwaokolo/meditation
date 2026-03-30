@@ -5,7 +5,6 @@ import { ITEM_HEIGHT } from "@/components/reminders/wheel-picker";
 import { SafeArea } from "@/components/SafeArea";
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import { useRouter } from "expo-router";
-import React from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 

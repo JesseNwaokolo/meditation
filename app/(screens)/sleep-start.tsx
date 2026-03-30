@@ -1,8 +1,9 @@
 import AppButton from "@/components/buttons/AppButton";
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import { useSelectedStore } from "@/store/useSelctedStore";
-import { useRouter } from "expo-router";
-import { StatusBar } from "expo-status-bar";
+import { useFocusEffect, useRouter } from "expo-router";
+import { setStatusBarStyle } from "expo-status-bar";
+import { useCallback } from "react";
 import { ImageBackground, View } from "react-native";
 
 const SleepStart = () => {
@@ -14,9 +15,18 @@ const SleepStart = () => {
     router.replace("/(tabs)/sleep");
   };
 
+  useFocusEffect(
+    useCallback(() => {
+      setStatusBarStyle("light");
+
+      return () => {
+        setStatusBarStyle("dark");
+      };
+    }, []),
+  );
+
   return (
     <View style={{ flex: 1 }}>
-      <StatusBar style="light" />
       <ImageBackground
         source={require("@/assets/images/sleep-index.png")}
         style={{

@@ -2,6 +2,7 @@ import { useCallback, useRef } from "react";
 import {
   NativeScrollEvent,
   NativeSyntheticEvent,
+  Pressable,
   ScrollView,
   View,
 } from "react-native";
@@ -85,6 +86,8 @@ const WheelPicker = ({
                 {item}
               </StyledTextHel>
             </View>
+
+            
           );
         })}
       </ScrollView>

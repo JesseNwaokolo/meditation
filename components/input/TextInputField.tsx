@@ -34,7 +34,8 @@ const TextInputField = ({ icon, variant,ref, ...props }: TextInputFieldProps) =>
               letterSpacing: 0.8,
             }}
             placeholderTextColor={"#A1A4B2"}
-            secureTextEntry={!showPassword}
+            // secureTextEntry={!showPassword}
+            // secureTextEntry={!showPassword}
             ref={ref}
             {...props}
           />

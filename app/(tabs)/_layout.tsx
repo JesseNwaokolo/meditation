@@ -6,6 +6,7 @@ import React from "react";
 import { Pressable, Text, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+
 const CustomTabBar = ({
   state,
   descriptors,
@@ -29,8 +30,10 @@ const CustomTabBar = ({
     >
       {state.routes.map((route, index) => {
         const isFocused = state.index === index;
+        const iconTitle = `${route.name.slice(0, 1).toUpperCase()}${route.name.slice(1)}`;
+        // const title = descriptors[route.key].options.title ?? route.name;
         const title = descriptors[route.key].options.title ?? route.name;
-        const Icon = TabIcon[title as keyof typeof TabIcon];
+        const Icon = TabIcon[iconTitle as keyof typeof TabIcon];
 
         return (
           <Pressable
@@ -96,10 +99,7 @@ const TabLayout = () => {
       />
       <Tabs.Screen name="meditate" options={{ title: "Meditate" }} />
       <Tabs.Screen name="music" options={{ title: "Music" }} />
-      <Tabs.Screen
-        name="profile"
-        options={{ title: `${user ? user.slice(0, 6) : "Profile"}` }}
-      />
+      <Tabs.Screen name="profile" options={{ title: `${user?.slice(0,7)}` || "Profile" }} />
     </Tabs>
   );
 };

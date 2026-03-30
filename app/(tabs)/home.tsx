@@ -1,9 +1,11 @@
 import HomeCardItem from "@/components/home/homeCards";
+import RecommendedCards from "@/components/home/RecommendedCards";
 import { PlayButton, WaterDropIcon } from "@/components/icons";
 import { SafeArea } from "@/components/SafeArea";
 import StyledTextAirbnb from "@/components/texts/StyledTextAirbnb";
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import { HomeCards } from "@/constants/home-card-data";
+import { HomeRecommendedData } from "@/constants/home-recommended";
 import { useAuthStore } from "@/store/useAuthStore";
 import React from "react";
 import {
@@ -15,13 +17,13 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-const {width:deviceWidth} = Dimensions.get("window");
+const { width: deviceWidth } = Dimensions.get("window");
 
 const Home = () => {
   const { top } = useSafeAreaInsets();
   const user = useAuthStore((state) => state.user);
   return (
-    <SafeArea style={{ paddingTop: 50 - top }}>
+    <SafeArea style={{ paddingTop: 50 - top }} edges={["top"]}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <View
           style={{
@@ -81,6 +83,7 @@ const Home = () => {
           ))}
         </View>
 
+{/* daily-thought */}
         <ImageBackground
           style={{
             height: 95,
@@ -93,7 +96,7 @@ const Home = () => {
             backgroundColor: "#333242",
             borderRadius: 10,
             overflow: "hidden",
-            marginBottom :40
+            marginBottom: 40,
           }}
           source={require("@/assets/images/home-daily-thought.png")}
           // resizeMode="cover"
@@ -130,9 +133,28 @@ const Home = () => {
           </TouchableOpacity>
         </ImageBackground>
 
-        <StyledTextHel style={{ fontSize: 24, fontFamily: "HelveticaNeue-Medium" }}>
+        <StyledTextHel
+          style={{ fontSize: 24, fontFamily: "HelveticaNeue-Medium" }}
+        >
           Recomended for you
         </StyledTextHel>
+
+        <ScrollView
+          contentContainerStyle={{ paddingVertical: 20, gap: 20 }}
+          horizontal={true}
+          showsHorizontalScrollIndicator={false}
+        >
+          {HomeRecommendedData.map((card, index) => (
+            <RecommendedCards
+              key={card.id}
+              title={card.title}
+              category={card.category}
+              duration={card.duration}
+              image={card.image}
+              index={index}
+            />
+          ))}
+        </ScrollView>
       </ScrollView>
     </SafeArea>
   );
