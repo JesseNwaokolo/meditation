@@ -1,6 +1,8 @@
 import { PlayButton } from "@/components/icons";
 import CategoryItem from "@/components/meditate/CategoryItem";
+import MeditateAudioItem from "@/components/meditate/MeditateAudioItem";
 import StyledTextHel from "@/components/texts/StyledTextHel";
+import { MeditateAudioSuggestions } from "@/constants/meditate-audio-suggestions";
 import { meditateCategories } from "@/constants/meditate-categories";
 import React, { useState } from "react";
 import {
@@ -10,7 +12,6 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const { width: deviceWidth } = Dimensions.get("window");
 
@@ -85,15 +86,13 @@ const Meditate = () => {
             // resizeMode="cover"
           >
             <View style={{ gap: 10 }}>
-              <StyledTextHel style={{ fontSize: 18,  }}>
-                Daily Calm
-              </StyledTextHel>
+              <StyledTextHel style={{ fontSize: 18 }}>Daily Calm</StyledTextHel>
 
               <View
                 style={{ flexDirection: "row", alignItems: "center", gap: 5 }}
               >
                 <StyledTextHel style={{ color: "#5A6175", fontSize: 11 }}>
-                 APR 30
+                  APR 30
                 </StyledTextHel>
 
                 <View
@@ -115,6 +114,47 @@ const Meditate = () => {
               <PlayButton bgColor="#3F414E" color="white" />
             </TouchableOpacity>
           </ImageBackground>
+        </View>
+
+        {/* audio-suggestions */}
+      
+        <View
+          style={{
+            flexDirection: "row",
+            paddingHorizontal: 20,
+            paddingVertical: 20,
+            gap: 20,
+          }}
+        >
+          {/* Left column — even indices */}
+          <View style={{ flex: 1, gap: 20 }}>
+            {MeditateAudioSuggestions.filter((_, i) => i % 2 === 0).map(
+              (suggestion) => (
+                <MeditateAudioItem
+                  key={suggestion.id}
+                  image={suggestion.image}
+                  title={suggestion.title}
+                  height={suggestion.height}
+                  id={suggestion.id}
+                />
+              ),
+            )}
+          </View>
+
+          {/* Right column — odd indices */}
+          <View style={{ flex: 1, gap: 20 }}>
+            {MeditateAudioSuggestions.filter((_, i) => i % 2 !== 0).map(
+              (suggestion) => (
+                <MeditateAudioItem
+                  key={suggestion.id}
+                  image={suggestion.image}
+                  title={suggestion.title}
+                  height={suggestion.height}
+                  id={suggestion.id}
+                />
+              ),
+            )}
+          </View>
         </View>
       </ScrollView>
     </View>

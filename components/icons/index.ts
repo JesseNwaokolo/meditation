@@ -22,6 +22,9 @@ import Sleep2Icon from "./sleep2";
 import KidsIcon from "./kids";
 import Favourite2Icon from "./favourite2";
 import CancelIcon from "./cancel";
+import AudioPlayIcon from "./audio-play";
+import SeekBackIcon from "./seek-back";
+import SeekForwardIcon from "./seek-forward";
 
 export {
   WaterDropIcon,
@@ -47,5 +50,8 @@ export {
   KidsIcon,
   Sleep2Icon,
   Favourite2Icon,
-  CancelIcon
+  CancelIcon,
+  AudioPlayIcon,
+  SeekBackIcon,
+  SeekForwardIcon,
 };

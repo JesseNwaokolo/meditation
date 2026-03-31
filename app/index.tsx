@@ -10,7 +10,7 @@ const { width } = Dimensions.get("window");
 export default function Index() {
   const router = useRouter();
 
-  return (<Redirect href="/(screens)/music-stack" />)
+  return (<Redirect href="/(tabs)/meditate" />)
 
   return (
     <View style={{ backgroundColor: "white", flex: 1 }}>
