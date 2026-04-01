@@ -25,6 +25,7 @@ import CancelIcon from "./cancel";
 import AudioPlayIcon from "./audio-play";
 import SeekBackIcon from "./seek-back";
 import SeekForwardIcon from "./seek-forward";
+import AudioPauseIcon from "./audio-pause";
 
 export {
   WaterDropIcon,
@@ -54,4 +55,5 @@ export {
   AudioPlayIcon,
   SeekBackIcon,
   SeekForwardIcon,
+  AudioPauseIcon,
 };

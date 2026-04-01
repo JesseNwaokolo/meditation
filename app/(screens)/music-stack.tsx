@@ -1,4 +1,5 @@
 import {
+  AudioPauseIcon,
   AudioPlayIcon,
   CancelIcon,
   DownloadIcon,
@@ -68,7 +69,7 @@ const MusicStack = () => {
       >
         <Pressable
           style={{ backgroundColor: "#fff", borderRadius: "100%" }}
-          onPress={() => router.back()}
+          onPress={() => router.navigate("/(tabs)/home")}
         >
           <CancelIcon />
         </Pressable>
@@ -122,7 +123,7 @@ const MusicStack = () => {
           {/* play-pause */}
 
           <Pressable onPress={handlePlay}>
-            <AudioPlayIcon />
+            {playing ? <AudioPauseIcon /> : <AudioPlayIcon />}
           </Pressable>
           {/* seek-forward */}
           <Pressable onPress={handleSeekForward}>

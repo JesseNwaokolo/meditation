@@ -15,25 +15,25 @@ export const MeditateAudioSuggestions = [
     id: "3",
     title: "Calm Ocean Waves",
     image: require("@/assets/images/meditate-image-3.png"),
-    height: 210,
+    height: 167,
   },
   {
     id: "4",
     title: "Sleep Stories",
     image: require("@/assets/images/meditate-image-4.png"),
-    height: 167,
+    height: 210,
   },
   {
     id: "5",
     title: "Prime Sleep",
     image: require("@/assets/images/meditate-image-1.png"),
-    height: 210,
+    height: 167,
   },
   {
     id: "6",
     title: "Kids Sleep Stories",
     image: require("@/assets/images/meditate-image-2.png"),
-    height: 167,
+    height: 210,
   },
 ];
 

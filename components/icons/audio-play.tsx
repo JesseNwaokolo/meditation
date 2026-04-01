@@ -1,4 +1,4 @@
-import Svg, { G, Path, Rect } from "react-native-svg";
+import Svg, { G, Path,} from "react-native-svg";
 
 const AudioPlayIcon = () => {
   return (
@@ -7,7 +7,7 @@ const AudioPlayIcon = () => {
       height="110"
       viewBox="0 0 110 110"
       fill="none"
-    //   xmlns="http://www.w3.org/2000/svg"
+      //   xmlns="http://www.w3.org/2000/svg"
     >
       <G opacity="0.3">
         <Path
@@ -43,22 +43,7 @@ const AudioPlayIcon = () => {
         d="M54.5241 10.5625V54.5225H13.9241V37.6525C20.5341 21.7425 36.2341 10.5625 54.5241 10.5625Z"
         fill="#3F414E"
       />
-      <Rect
-        x="44.5343"
-        y="42.0595"
-        width="6.81957"
-        height="24.9159"
-        rx="3.40979"
-        fill="#FBFBFB"
-      />
-      <Rect
-        x="57.6946"
-        y="42.0595"
-        width="6.81957"
-        height="24.9159"
-        rx="3.40979"
-        fill="#FBFBFB"
-      />
+      <Path d="M47 41.5V67.5L70 54.5L47 41.5Z" fill="#FBFBFB" />
     </Svg>
   );
 };

@@ -127,7 +127,7 @@ const Meditate = () => {
           }}
         >
           {/* Left column — even indices */}
-          <View style={{ flex: 1, gap: 20 }}>
+          <View style={{ flex: 1, gap: 20, }}>
             {MeditateAudioSuggestions.filter((_, i) => i % 2 === 0).map(
               (suggestion) => (
                 <MeditateAudioItem
@@ -142,7 +142,7 @@ const Meditate = () => {
           </View>
 
           {/* Right column — odd indices */}
-          <View style={{ flex: 1, gap: 20 }}>
+          <View style={{ flex: 1, gap: 20, }}>
             {MeditateAudioSuggestions.filter((_, i) => i % 2 !== 0).map(
               (suggestion) => (
                 <MeditateAudioItem
