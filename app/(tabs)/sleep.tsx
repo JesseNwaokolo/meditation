@@ -9,7 +9,7 @@ import {
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import { meditateCategories } from "@/constants/meditate-categories";
 import { useSelectedStore } from "@/store/useSelctedStore";
-import { Redirect, useFocusEffect } from "expo-router";
+import { Redirect, useFocusEffect, useRouter } from "expo-router";
 import { setStatusBarStyle } from "expo-status-bar";
 import { useCallback, useState } from "react";
 import SleepCategoryItem from "@/components/sleep/SleepCategoryItem";
@@ -22,6 +22,7 @@ const { width: deviceWidth, height: deviceHeight } = Dimensions.get("window");
 const SleepHome = () => {
   const seenSleep = useSelectedStore((state) => state.seenSleep);
   const [activeCategory, setActiveCategory] = useState("1");
+  const router = useRouter()
   useFocusEffect(
     useCallback(() => {
       setStatusBarStyle("light");
@@ -141,6 +142,7 @@ const SleepHome = () => {
               justifyContent: "center",
               alignItems: "center",
             }}
+            onPress={()=>router.push("/(screens)/all-music")}
           >
             <StyledTextHel
               style={{

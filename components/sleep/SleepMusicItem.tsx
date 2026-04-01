@@ -1,10 +1,20 @@
 import { SleepMusicProps } from "@/constants/sleep-music";
 import { Image, Pressable, View } from "react-native";
 import StyledTextHel from "../texts/StyledTextHel";
+import { useRouter } from "expo-router";
 
 const SleepMusicItem = ({ item }: { item: SleepMusicProps }) => {
+
+  const router = useRouter()
+
   return (
-    <Pressable style={{flex : 1}}>
+    <Pressable style={{flex : 1}} onPress={()=>router.push({
+      pathname : "/(screens)/music-details",
+      params : {
+        id : item.id,
+        title : item.title
+      }
+    })}>
       <Image
         source={item.image}
         style={{
@@ -31,7 +41,12 @@ const SleepMusicItem = ({ item }: { item: SleepMusicProps }) => {
           {item.duration}
         </StyledTextHel>
 
-        <View />
+        <View style={{
+          width : 3,
+          height : 3,
+          borderRadius : 1.5,
+          backgroundColor : "#98a1bd"
+        }}/>
 
         <StyledTextHel
           style={{
