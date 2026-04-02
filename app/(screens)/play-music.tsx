@@ -10,8 +10,9 @@ import {
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import Slider from "@react-native-community/slider";
 import { useAudioPlayer, useAudioPlayerStatus } from "expo-audio";
-import { useRouter } from "expo-router";
-import { useState } from "react";
+import { useFocusEffect, useRouter } from "expo-router";
+import { setStatusBarStyle } from "expo-status-bar";
+import { useCallback, useState } from "react";
 import {
   ImageBackground,
   Pressable,
@@ -31,6 +32,17 @@ const PlayMusic = () => {
   const player = useAudioPlayer(require("@/assets/audio.mp3"));
   const status = useAudioPlayerStatus(player);
   const { currentTime = 0, duration = 0, playing = false } = status;
+
+
+   useFocusEffect(
+      useCallback(() => {
+        setStatusBarStyle("light");
+  
+        return () => {
+          setStatusBarStyle("dark");
+        };
+      }, []),
+    );
 
   const handlePlay = () => {
     if (playing) {
@@ -69,7 +81,7 @@ const PlayMusic = () => {
       >
         <Pressable
           style={{ backgroundColor: "#fff", borderRadius: "100%" }}
-          onPress={() => router.navigate("/(tabs)/home")}
+          onPress={() => router.back()}
         >
           <CancelIcon />
         </Pressable>
@@ -77,11 +89,11 @@ const PlayMusic = () => {
           <TouchableOpacity onPress={() => setLike((prev) => !prev)}>
             <FavouriteIcon
               color={like ? "#FF84A2" : "none"}
-              bgColor="#B6B8BF"
+              bgColor="#03174C"
             />
           </TouchableOpacity>
           <TouchableOpacity>
-            <DownloadIcon bgColor="#B6B8BF" />
+            <DownloadIcon bgColor="#03174C" />
           </TouchableOpacity>
         </View>
       </View>
@@ -90,19 +102,21 @@ const PlayMusic = () => {
       <View style={{ flex: 1, justifyContent: "flex-end" }}>
         {/* song-name */}
         <View style={{ marginBottom: 70 }}>
-          <StyledTextHel style={{ fontSize: 34, textAlign: "center" }}>
-            Focus Attention
+          <StyledTextHel
+            style={{ fontSize: 34, textAlign: "center", color: "#E6E7F2" }}
+          >
+            Night Island
           </StyledTextHel>
 
           <StyledTextHel
             style={{
               textAlign: "center",
-              color: "#A0A3B1",
+              color: "#98A1BD",
               letterSpacing: 0.7,
               fontFamily: "HelveticaNeue-Light",
             }}
           >
-            7 DAYS OF CALM
+            SLEEP MUSIC
           </StyledTextHel>
         </View>
 
@@ -118,16 +132,20 @@ const PlayMusic = () => {
         >
           {/* seek-backward */}
           <Pressable onPress={handleSeekBack}>
-            <SeekBackIcon />
+            <SeekBackIcon color="#E6E7F2" />
           </Pressable>
           {/* play-pause */}
 
           <Pressable onPress={handlePlay}>
-            {playing ? <AudioPauseIcon /> : <AudioPlayIcon />}
+            {playing ? (
+              <AudioPauseIcon bgColor="#E6E7F2" color="#3F414E" />
+            ) : (
+              <AudioPlayIcon bgColor="#E6E7F2" color="#3F414E" />
+            )}
           </Pressable>
           {/* seek-forward */}
           <Pressable onPress={handleSeekForward}>
-            <SeekForwardIcon />
+            <SeekForwardIcon color="#E6E7F2" />
           </Pressable>
         </View>
 
@@ -137,9 +155,9 @@ const PlayMusic = () => {
           minimumValue={0}
           maximumValue={duration}
           value={currentTime}
-          minimumTrackTintColor="#3F414E"
-          maximumTrackTintColor="#A0A3B1"
-          thumbTintColor="#3f414e"
+          minimumTrackTintColor="#E6E7F2"
+          maximumTrackTintColor="#47557E"
+          thumbTintColor="#8E97FD"
           onSlidingComplete={(val) => player.seekTo(val)}
         />
 
@@ -154,6 +172,7 @@ const PlayMusic = () => {
           <StyledTextHel
             style={{
               fontFamily: "HelveticaNeue-Light",
+              color: "#E6E7F2",
             }}
           >
             {fmt(currentTime)}
@@ -161,6 +180,7 @@ const PlayMusic = () => {
           <StyledTextHel
             style={{
               fontFamily: "HelveticaNeue-Light",
+              color: "#E6E7F2",
             }}
           >
             {fmt(duration)}

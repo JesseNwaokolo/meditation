@@ -16,6 +16,11 @@ const signUpSchema = z.object({
     .regex(/[A-Z]/, "Must contain an uppercase letter")
     .regex(/[0-9]/, "Must contain a number")
     .regex(/[^a-zA-Z0-9]/, "Must contain a special character"),
+  privacy: z
+    .boolean()
+    .refine((val) => val === true, {
+      message: "You must accept the Privacy Policy",
+    }),
 });
 
 type signUpFormData = z.infer<typeof signUpSchema>;

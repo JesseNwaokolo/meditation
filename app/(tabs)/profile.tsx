@@ -4,8 +4,13 @@ import { Text } from "react-native";
 
 const Profile = () => {
   return (
-    <SafeArea>
-      <Text>Home</Text>
+    <SafeArea
+      style={{
+        justifyContent: "center",
+        alignItems: "center",
+      }}
+    >
+      <Text style={{ fontSize: 40 }}>Profile</Text>
     </SafeArea>
   );
 };

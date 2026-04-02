@@ -11,7 +11,7 @@ import { KeyboardAvoid } from "@/components/KeyboardAvoid";
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import { Checkbox } from "expo-checkbox";
 import { useRouter } from "expo-router";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { ImageBackground, Pressable, TextInput, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
@@ -21,7 +21,6 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { signUpFormData, signUpSchema } from "@/schemas/auth";
 
 const SignUp = () => {
-  const [checked, setChecked] = useState(false);
   const { bottom } = useSafeAreaInsets();
   const setUser = useAuthStore((state) => state.setUser);
   const router = useRouter();
@@ -38,6 +37,7 @@ const SignUp = () => {
       email: "",
       name: "",
       password: "",
+      privacy: false,
     },
     resolver: zodResolver(signUpSchema),
     mode: "onChange",
@@ -239,12 +239,32 @@ const SignUp = () => {
             </StyledTextHel>
           </StyledTextHel>
 
-          <Checkbox
-            value={checked}
-            onValueChange={setChecked}
-            color={checked ? "#8E97FD" : "#A1A4B2"}
+          <Controller
+            control={control}
+            name="privacy"
+            render={({ field: { onChange, value } }) => (
+              <Checkbox
+                value={value}
+                onValueChange={onChange}
+                color={value ? "#8E97FD" : "#A1A4B2"}
+              />
+            )}
           />
         </View>
+        {errors.privacy && (
+          <StyledTextHel
+            style={{
+              color: "red",
+              fontSize: 12,
+              fontFamily: "HelVeticaNeue-Medium",
+              paddingHorizontal: 20,
+              marginBottom: 10,
+              marginTop: -25,
+            }}
+          >
+            {errors.privacy.message}
+          </StyledTextHel>
+        )}
 
         <View style={{ paddingHorizontal: 20, marginBottom: 20 }}>
           <AppButton title="GET STARTED" onPress={handleSubmit(onSubmit)} />

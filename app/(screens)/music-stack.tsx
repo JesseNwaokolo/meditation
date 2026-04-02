@@ -32,6 +32,7 @@ const MusicStack = () => {
   const status = useAudioPlayerStatus(player);
   const { currentTime = 0, duration = 0, playing = false } = status;
 
+
   const handlePlay = () => {
     if (playing) {
       player.pause();
@@ -69,7 +70,7 @@ const MusicStack = () => {
       >
         <Pressable
           style={{ backgroundColor: "#fff", borderRadius: "100%" }}
-          onPress={() => router.navigate("/(tabs)/home")}
+          onPress={() => router.back()}
         >
           <CancelIcon />
         </Pressable>

@@ -15,6 +15,7 @@ import {
   ImageBackground,
   LayoutChangeEvent,
   Pressable,
+  ScrollView,
   TouchableOpacity,
   View,
 } from "react-native";
@@ -85,7 +86,8 @@ const CourseDetails = () => {
 
   return (
     <View style={{ flex: 1, backgroundColor: "white", paddingBottom : bottom  }}>
-      {/* image-section */}
+      <ScrollView>
+        {/* image-section */}
       <View
         style={{
           borderBottomLeftRadius: 15,
@@ -297,6 +299,7 @@ const CourseDetails = () => {
           {activeTab === "male" ? <MaleVoices /> : <FemaleVoices />}
         </Animated.View>
       </View>
+      </ScrollView>
     </View>
   );
 };

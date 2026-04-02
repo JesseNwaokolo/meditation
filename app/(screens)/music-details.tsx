@@ -9,11 +9,11 @@ import {
 import SleepMusicItem from "@/components/sleep/SleepMusicItem";
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import { SleepMusicData } from "@/constants/sleep-music";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { useState } from "react";
+import { useFocusEffect, useLocalSearchParams, useRouter } from "expo-router";
+import { setStatusBarStyle } from "expo-status-bar";
+import { useCallback, useState } from "react";
 import {
   Dimensions,
-  FlatList,
   ImageBackground,
   Pressable,
   ScrollView,
@@ -30,13 +30,25 @@ const MusicDetails = () => {
   const router = useRouter();
   const { bottom } = useSafeAreaInsets();
   const [like, setLike] = useState(false);
+
+
+   useFocusEffect(
+      useCallback(() => {
+        setStatusBarStyle("light");
+  
+        return () => {
+          setStatusBarStyle("dark");
+        };
+      }, []),
+    );
+
   return (
     <View
       style={{ flex: 1, backgroundColor: "#03174C", paddingBottom: bottom }}
     >
       {/* main */}
       <ScrollView
-        contentContainerStyle={{ flex: 1 }}
+        contentContainerStyle={{ paddingBottom: 20 }}
         showsVerticalScrollIndicator={false}
       >
         {/* image-section */}
@@ -87,7 +99,7 @@ const MusicDetails = () => {
         </View>
 
         {/* texts */}
-        <View style={{ paddingHorizontal: 20, flex: 1 }}>
+        <View style={{ paddingHorizontal: 20 }}>
           <StyledTextHel
             style={{
               fontSize: 34,
@@ -212,18 +224,23 @@ const MusicDetails = () => {
             </StyledTextHel>
 
             {/* music-grid */}
-            <View>
-              <FlatList
-                data={SleepMusicData}
-                renderItem={({ item }) => <SleepMusicItem item={item} />}
-                keyExtractor={(item) => item.id}
-                numColumns={2}
-                scrollEnabled={false}
-                columnWrapperStyle={{
-                  gap: 20,
-                  marginBottom: 20,
-                }}
-              />
+            <View
+              style={{
+                flexDirection: "row",
+                gap: 20,
+                flexWrap: "wrap",
+              }}
+            >
+              {SleepMusicData.map((item, index) => (
+                <View
+                  key={index}
+                  style={{
+                    width: (deviceWidth - 40 - 20) / 2,
+                  }}
+                >
+                  <SleepMusicItem item={item} />
+                </View>
+              ))}
             </View>
           </View>
         </View>
@@ -231,7 +248,10 @@ const MusicDetails = () => {
 
       {/* bottom-button */}
       <View style={{ paddingHorizontal: 20 }}>
-        <AppButton title="PLAY" onPress={()=>router.push("/(screens)/play-music")} />
+        <AppButton
+          title="PLAY"
+          onPress={() => router.push("/(screens)/play-music")}
+        />
       </View>
     </View>
   );

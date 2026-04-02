@@ -1,7 +1,7 @@
 import {
   Dimensions,
-  FlatList,
   ImageBackground,
+  Pressable,
   ScrollView,
   TouchableOpacity,
   View,
@@ -22,7 +22,8 @@ const { width: deviceWidth, height: deviceHeight } = Dimensions.get("window");
 const SleepHome = () => {
   const seenSleep = useSelectedStore((state) => state.seenSleep);
   const [activeCategory, setActiveCategory] = useState("1");
-  const router = useRouter()
+  const router = useRouter();
+  
   useFocusEffect(
     useCallback(() => {
       setStatusBarStyle("light");
@@ -142,7 +143,7 @@ const SleepHome = () => {
               justifyContent: "center",
               alignItems: "center",
             }}
-            onPress={()=>router.push("/(screens)/all-music")}
+            onPress={() => router.push("/(screens)/all-music")}
           >
             <StyledTextHel
               style={{
@@ -158,18 +159,34 @@ const SleepHome = () => {
         </ImageBackground>
 
         {/* music-grid */}
-        <View style={{ paddingHorizontal: 20 }}>
-          <FlatList
-            data={SleepMusicData}
-            renderItem={({ item }) => <SleepMusicItem item={item} />}
-            keyExtractor={(item) => item.id}
-            numColumns={2}
-            scrollEnabled={false}
-            columnWrapperStyle={{
-              gap: 20,
-              marginBottom: 20,
-            }}
-          />
+        <View
+          style={{
+            paddingHorizontal: 20,
+            paddingBottom: 30,
+            flexDirection: "row",
+            gap: 20,
+            flexWrap: "wrap",
+            flex: 1,
+          }}
+        >
+          {SleepMusicData.map((item, index) => (
+            <Pressable
+              key={index}
+              style={{
+                width: (deviceWidth - 40 - 20) / 2,
+              }}
+              onPress={() =>
+                router.push({
+                  pathname: "/(screens)/music-details",
+                  params: {
+                    title: item.title,
+                  },
+                })
+              }
+            >
+              <SleepMusicItem item={item} />
+            </Pressable>
+          ))}
         </View>
       </ScrollView>
     </ImageBackground>

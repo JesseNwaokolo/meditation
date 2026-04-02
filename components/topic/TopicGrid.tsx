@@ -31,35 +31,48 @@ const TopicCard = ({ item, height }: { item: Topic; height: number }) => {
   };
 
   return (
-    <TouchableOpacity
+    <View
       style={[
-        styles.card,
-        { backgroundColor: item.backgroundColor },
-        selected && styles.selectedCard,
+        {
+          borderRadius: 22,
+        },
+        selected && {
+          borderWidth: 2.5,
+          borderColor: item.backgroundColor,
+          borderRadius: styles.card.borderRadius + 4,
+          padding: 4,
+        },
       ]}
-      onPress={() => handleSelected(item.id)}
     >
-      <ImageBackground
-        source={item.image}
-        // style={{ width: "100%", height: item.imageHeight ?? 100 }}
-        style={{
-          width: "100%",
-          height: height,
-          paddingLeft: 16,
-          paddingRight: 30,
-          paddingBottom: 16,
-          alignItems: "flex-end",
-          flexDirection: "row",
-        }}
-        resizeMode="contain"
+      <TouchableOpacity
+        style={[styles.card, { backgroundColor: item.backgroundColor }]}
+        onPress={() => handleSelected(item.id)}
       >
-        <StyledTextHel
-          style={[styles.cardLabel, { color: item.textColor, lineHeight: 24 }]}
+        <ImageBackground
+          source={item.image}
+          // style={{ width: "100%", height: item.imageHeight ?? 100 }}
+          style={{
+            width: "100%",
+            height: height,
+            paddingLeft: 16,
+            paddingRight: 30,
+            paddingBottom: 16,
+            alignItems: "flex-end",
+            flexDirection: "row",
+          }}
+          resizeMode="contain"
         >
-          {item.text}
-        </StyledTextHel>
-      </ImageBackground>
-    </TouchableOpacity>
+          <StyledTextHel
+            style={[
+              styles.cardLabel,
+              { color: item.textColor, lineHeight: 24 },
+            ]}
+          >
+            {item.text}
+          </StyledTextHel>
+        </ImageBackground>
+      </TouchableOpacity>
+    </View>
   );
 };
 

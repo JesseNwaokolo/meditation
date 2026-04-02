@@ -1,7 +1,8 @@
 import React from "react";
-import { View } from "react-native";
+import { Pressable, View } from "react-native";
 import { Play2Icon } from "../icons";
 import StyledTextHel from "../texts/StyledTextHel";
+import { useRouter } from "expo-router";
 
 interface VoiceItemProps {
   title: string;
@@ -11,8 +12,9 @@ interface VoiceItemProps {
 }
 
 const VoiceItem = ({ title, duration, color, bgColor }: VoiceItemProps) => {
+  const router = useRouter();
   return (
-    <View
+    <Pressable
       style={{
         flexDirection: "row",
         gap: 20,
@@ -21,6 +23,7 @@ const VoiceItem = ({ title, duration, color, bgColor }: VoiceItemProps) => {
         borderBottomWidth: 1,
         borderBottomColor: "#ADB8D9",
       }}
+      onPress={()=>router.push("/(screens)/music-stack")}
     >
       <Play2Icon color={color} bgColor={bgColor} />
 
@@ -39,7 +42,7 @@ const VoiceItem = ({ title, duration, color, bgColor }: VoiceItemProps) => {
           {duration}
         </StyledTextHel>
       </View>
-    </View>
+    </Pressable>
   );
 };
 

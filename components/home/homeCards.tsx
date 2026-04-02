@@ -18,28 +18,36 @@ const HomeCardItem = ({
   image,
   id,
 }: Props) => {
-
-
-  const router = useRouter()
+  const router = useRouter();
 
   return (
     <View
       style={{
         padding: 15,
-        justifyContent: "space-between",
+        justifyContent: "flex-end",
         backgroundColor: backgrondColor,
         flex: 1,
         borderRadius: 10,
         height: 210,
+        gap: 30,
         overflow: "hidden",
       }}
     >
-      <View style={{ width: 20, height: 20 }} />
+      {/* <View style={{ width: 20, height: 20 }} /> */}
       <View>
-        <StyledTextHel style={{ fontSize: 18, color: textColor,lineHeight : 20 }}>
+        <StyledTextHel
+          style={{ fontSize: 18, color: textColor, lineHeight: 20 }}
+        >
           {title}
         </StyledTextHel>
-        <StyledTextHel style={{ fontSize: 11, color: textColor , fontFamily : "HelveticaNeue-Light", letterSpacing : 0.6}}>
+        <StyledTextHel
+          style={{
+            fontSize: 11,
+            color: textColor,
+            fontFamily: "HelveticaNeue-Light",
+            letterSpacing: 0.6,
+          }}
+        >
           {description}
         </StyledTextHel>
       </View>
@@ -53,18 +61,26 @@ const HomeCardItem = ({
         <StyledTextHel style={{ fontSize: 11, color: durationColor }}>
           {duration}
         </StyledTextHel>
-        <CardButton startButtonType={startButtonType} onPress={id === "1" ? (()=>router.push("/(screens)/course-details")) : (() => router.push("/(tabs)/home"))} />
+        <TouchableOpacity
+          hitSlop={20}
+          onPress={() => router.push("/(screens)/course-details")}
+        >
+          <CardButton startButtonType={startButtonType} />
+        </TouchableOpacity>
       </View>
       <ImageBackground
         style={{
           position: "absolute",
           width: id === "2" ? "100%" : 120,
           height: id === "2" ? "100%" : 105,
-          right: id === "2" ? 0 : -20,
+          right: 0,
           top: 0,
+          pointerEvents: "none",
+          
         }}
         source={image}
         resizeMode="cover"
+       
       />
     </View>
   );
@@ -72,11 +88,11 @@ const HomeCardItem = ({
 
 export default HomeCardItem;
 
-const CardButton = ({ startButtonType, onPress }: { startButtonType: string, onPress? : () => void}) => {
+const CardButton = ({ startButtonType }: { startButtonType: string }) => {
   switch (startButtonType) {
     case "white-bg":
       return (
-        <TouchableOpacity
+        <View
           style={{
             backgroundColor: "#EBEAEC",
             width: 70,
@@ -85,7 +101,6 @@ const CardButton = ({ startButtonType, onPress }: { startButtonType: string, onP
             justifyContent: "center",
             alignItems: "center",
           }}
-          onPress={onPress}
         >
           <StyledTextHel
             style={{
@@ -96,12 +111,12 @@ const CardButton = ({ startButtonType, onPress }: { startButtonType: string, onP
           >
             START
           </StyledTextHel>
-        </TouchableOpacity>
+        </View>
       );
 
     case "black-bg":
       return (
-        <TouchableOpacity
+        <View
           style={{
             backgroundColor: "#3F414E",
             width: 70,
@@ -120,7 +135,7 @@ const CardButton = ({ startButtonType, onPress }: { startButtonType: string, onP
           >
             START
           </StyledTextHel>
-        </TouchableOpacity>
+        </View>
       );
   }
 };

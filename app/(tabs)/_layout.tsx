@@ -31,7 +31,6 @@ const CustomTabBar = ({
       {state.routes.map((route, index) => {
         const isFocused = state.index === index;
         const iconTitle = `${route.name.slice(0, 1).toUpperCase()}${route.name.slice(1)}`;
-        // const title = descriptors[route.key].options.title ?? route.name;
         const title = descriptors[route.key].options.title ?? route.name;
         const Icon = TabIcon[iconTitle as keyof typeof TabIcon];
 
@@ -99,7 +98,7 @@ const TabLayout = () => {
       />
       <Tabs.Screen name="meditate" options={{ title: "Meditate" }} />
       <Tabs.Screen name="music" options={{ title: "Music" }} />
-      <Tabs.Screen name="profile" options={{ title: `${user?.slice(0,7)}` || "Profile" }} />
+      <Tabs.Screen name="profile" options={{ title: user?.slice(0, 7) || "Profile" }} />
     </Tabs>
   );
 };

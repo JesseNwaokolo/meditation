@@ -1,6 +1,6 @@
 import Svg, { G, Path, Rect } from "react-native-svg";
 
-const AudioPauseIcon = () => {
+const AudioPauseIcon = ({color, bgColor}:{color?: string, bgColor?: string}) => {
   return (
     <Svg
       width="110"
@@ -29,19 +29,19 @@ const AudioPauseIcon = () => {
       </G>
       <Path
         d="M54.5241 54.5225V98.4725C30.2541 98.4725 10.5641 78.7925 10.5641 54.5225C10.5641 48.5425 11.7541 42.8425 13.9241 37.6525V54.5225H54.5241Z"
-        fill="#3F414E"
+        fill={bgColor ?? "#3F414E"}
       />
       <Path
         d="M98.4842 54.5225C98.4842 78.7925 78.8042 98.4725 54.5242 98.4725V54.5225H98.4842Z"
-        fill="#3F414E"
+        fill={bgColor ?? "#3F414E"}
       />
       <Path
         d="M98.4842 54.5225H54.5242V10.5625C78.8042 10.5625 98.4842 30.2425 98.4842 54.5225Z"
-        fill="#3F414E"
+        fill={bgColor ?? "#3F414E"}
       />
       <Path
         d="M54.5241 10.5625V54.5225H13.9241V37.6525C20.5341 21.7425 36.2341 10.5625 54.5241 10.5625Z"
-        fill="#3F414E"
+        fill={bgColor ?? "#3F414E"}
       />
       <Rect
         x="44.5343"
@@ -49,7 +49,7 @@ const AudioPauseIcon = () => {
         width="6.81957"
         height="24.9159"
         rx="3.40979"
-        fill="#FBFBFB"
+        fill={color ?? "#FBFBFB"}
       />
       <Rect
         x="57.6946"
@@ -57,7 +57,7 @@ const AudioPauseIcon = () => {
         width="6.81957"
         height="24.9159"
         rx="3.40979"
-        fill="#FBFBFB"
+        fill={color ?? "#FBFBFB"}
       />
     </Svg>
   );
