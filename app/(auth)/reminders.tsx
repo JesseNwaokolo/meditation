@@ -5,17 +5,20 @@ import { ITEM_HEIGHT } from "@/components/reminders/wheel-picker";
 import { SafeArea } from "@/components/SafeArea";
 import StyledTextHel from "@/components/texts/StyledTextHel";
 import { useRouter } from "expo-router";
+import { useRef } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 const Reminders = () => {
   const router = useRouter();
   const { top } = useSafeAreaInsets();
+  const pageScrollRef = useRef<ScrollView>(null);
   return (
     <SafeArea style={{ paddingHorizontal: 0 }}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{ paddingTop: 82 - top, paddingBottom: 20 }}
+        ref={pageScrollRef}
       >
         <StyledTextHel
           style={{
@@ -45,26 +48,40 @@ const Reminders = () => {
         <View
           style={{
             marginBottom: 40,
-            backgroundColor: "#F5F5F9",
-            padding: 10,
-            borderRadius: 20,
             marginHorizontal: 7.5,
           }}
+          onTouchStart={() =>
+            pageScrollRef.current?.setNativeProps({ scrollEnabled: false })
+          }
+          onTouchEnd={() =>
+            pageScrollRef.current?.setNativeProps({ scrollEnabled: true })
+          }
+          onTouchCancel={() =>
+            pageScrollRef.current?.setNativeProps({ scrollEnabled: true })
+          }
         >
           <View
             style={{
-              position: "absolute",
-              top: ITEM_HEIGHT * 2 + 10,
-              left: 0,
-              right: 0,
-              height: ITEM_HEIGHT,
-              borderTopWidth: 0.5,
-              borderBottomWidth: 0.5,
-              borderColor: "#E1E1E5",
-              zIndex: 1,
+              backgroundColor: "#F5F5F9",
+              padding: 10,
+              borderRadius: 20,
             }}
-          />
-          <TimePicker />
+          >
+            <View
+              style={{
+                position: "absolute",
+                top: ITEM_HEIGHT * 2 + 10,
+                left: 0,
+                right: 0,
+                height: ITEM_HEIGHT,
+                borderTopWidth: 0.5,
+                borderBottomWidth: 0.5,
+                borderColor: "#E1E1E5",
+                zIndex: 1,
+              }}
+            />
+            <TimePicker />
+          </View>
         </View>
 
         <StyledTextHel

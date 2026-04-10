@@ -22,13 +22,13 @@ export default function TimePicker() {
         items={hours}
         selectedIndex={hourIndex}
         onIndexChange={setHourIndex}
-        // width={60}
+        infinite
       />
       <WheelPicker
         items={minutes}
         selectedIndex={minuteIndex}
         onIndexChange={setMinuteIndex}
-        // width={60}
+        infinite
       />
       <WheelPicker
         items={periods}
